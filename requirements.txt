@@ -1,0 +1,7 @@
+mss
+easyocr
+argostranslate
+pynput
+pystray
+Pillow
+langdetect
