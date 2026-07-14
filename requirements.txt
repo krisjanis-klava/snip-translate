@@ -5,3 +5,4 @@ pynput
 pystray
 Pillow
 langdetect
+deep-translator

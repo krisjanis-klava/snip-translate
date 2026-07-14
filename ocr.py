@@ -1,5 +1,7 @@
 """EasyOCR wrapper: recognizes text from a captured image and detects its language."""
 
+import os
+import shutil
 from typing import Tuple
 
 import numpy as np
@@ -17,6 +19,17 @@ def _get_reader():
 
         _reader = easyocr.Reader(config.OCR_LANGS)
     return _reader
+
+
+def clear_model_cache() -> None:
+    """Delete downloaded EasyOCR detection/recognition weights, so they get
+    re-downloaded fresh the next time OCR runs."""
+    global _reader
+    import easyocr.config
+
+    _reader = None
+    model_dir = os.path.join(easyocr.config.MODULE_PATH, "model")
+    shutil.rmtree(model_dir, ignore_errors=True)
 
 
 def _detect_language(text: str) -> str:
